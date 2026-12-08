@@ -125,7 +125,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
 }
 .partners > * { position: relative; }
 .partners h2 { margin-top: .32em; font-size: clamp(30px, 4.05vw, 62px); font-weight: 520; line-height: 1.15; letter-spacing: -.048em; }
-.partner-marks { width: min(100%, 53vw, 780px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 4.3vw, 65px) clamp(22px, 3.8vw, 60px); place-items: center; margin-top: clamp(40px, 7vw, 105px); }
+.partner-marks { width: min(100%, clamp(470px, 53vw, 780px)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 4.3vw, 65px) clamp(22px, 3.8vw, 60px); place-items: center; margin-top: clamp(40px, 7vw, 105px); }
 .partner-marks img { display: block; width: 100%; height: clamp(24px, 3.05vw, 48px); object-fit: contain; }
 .services.page-wrap { width: 100%; }
 .service-lead { max-width: 24em; font-size: clamp(32px, 4.1vw, 66px); font-weight: 500; line-height: 1.13; letter-spacing: -.043em; text-wrap: balance; }
@@ -189,9 +189,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
   .project-card { aspect-ratio: 1.48; border-radius: 14px; }
   .project-caption strong { font-size: 32px; }
   .card-arrow { width: 37px; }
-  .partners { padding-inline: 12px; }
-  .partners h2 { font-size: clamp(26px, 5.7vw, 38px); }
-  .partners::before { width: 42%; opacity: .82; }
+  .partners h2 { font-size: clamp(26px, 5.7vw, 38px); text-wrap: balance; }
+  .partners::before {
+    width: 84%;
+    background-image: radial-gradient(circle, #64cbc2 .65px, transparent 1.15px);
+    background-size: 4px 4px;
+    mask-image: radial-gradient(ellipse 103% 39% at -5% 61%,
+      rgb(0 0 0 / 46%) 0%, rgb(0 0 0 / 37%) 22%, rgb(0 0 0 / 21%) 46%,
+      rgb(0 0 0 / 9%) 69%, rgb(0 0 0 / 2%) 86%, transparent 100%);
+  }
   .partner-marks { width: min(100%, 470px); gap: 24px clamp(14px, 4vw, 27px); }
   .partner-marks img { height: clamp(18px, 4.8vw, 26px); }
   .service-list { gap: 9px; grid-template-columns: 1fr 1fr; }
@@ -205,6 +211,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
   .service-list { grid-template-columns: 1fr; }
   .service-list li { min-height: 115px; }
   .partners h2 br { display: none; }
+  .partner-marks { max-width: 280px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+  .partner-marks img { height: 22px; }
 }
 @media (max-width: 319px) {
   .metric { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; }
