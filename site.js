@@ -4,9 +4,13 @@ const navigationLinks = document.querySelector('.nav-links');
 if (navigationButton && navigationLinks) {
   document.documentElement.classList.add('has-menu');
 
+  const labels = document.documentElement.lang === 'ru'
+    ? { open: 'Меню', close: 'Закрыть' }
+    : { open: 'Menu', close: 'Close' };
+
   function setMenu(open) {
     navigationButton.setAttribute('aria-expanded', String(open));
-    navigationButton.textContent = open ? 'Close' : 'Menu';
+    navigationButton.textContent = open ? labels.close : labels.open;
     navigationLinks.classList.toggle('is-open', open);
   }
 

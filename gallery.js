@@ -1,11 +1,12 @@
 const galleryLinks = document.querySelectorAll(".photo-link");
 if (galleryLinks.length && typeof HTMLDialogElement !== "undefined") {
+  const russian = document.documentElement.lang === "ru";
   const dialog = document.createElement("dialog");
   dialog.className = "photo-dialog";
-  dialog.setAttribute("aria-label", "Enlarged photograph");
+  dialog.setAttribute("aria-label", russian ? "Увеличенная фотография" : "Enlarged photograph");
   const closeButton = document.createElement("button");
   closeButton.type = "button";
-  closeButton.textContent = "Close ×";
+  closeButton.textContent = russian ? "Закрыть ×" : "Close ×";
   const image = document.createElement("img");
   dialog.append(closeButton, image);
   document.body.append(dialog);

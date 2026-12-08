@@ -4,7 +4,7 @@ document.querySelectorAll(".story-poster[data-player]").forEach((poster) => {
     event.preventDefault();
 
     const player = document.createElement("iframe");
-    const params = new URLSearchParams({ autoplay: "1", playsinline: "1", hl: "en" });
+    const params = new URLSearchParams({ autoplay: "1", playsinline: "1", hl: document.documentElement.lang });
     if (poster.dataset.start !== "0") params.set("start", poster.dataset.start);
     player.src = `https://www.youtube-nocookie.com/embed/${poster.dataset.player}?${params}`;
     player.title = poster.dataset.title;
