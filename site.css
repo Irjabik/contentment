@@ -19,6 +19,7 @@
   --muted: #b7c1bd;
   --mint: #91eccc;
   --line: #454d4c;
+  --section-gap: clamp(48px, 6vw, 88px);
   --gutter: clamp(22px, 5vw, 88px);
 }
 * { box-sizing: border-box; }
@@ -75,7 +76,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
 .metric-audience { object-position: right; }
 .metric strong { font-weight: 480; font-size: clamp(58px, 7.6vw, 116px); line-height: .96; letter-spacing: -.065em; }
 .metric p { font-size: clamp(16px, 1.6vw, 23px); line-height: 1.25; letter-spacing: -.03em; }
-.projects, .services { padding-top: clamp(70px, 8.5vw, 130px); }
+.projects { padding-top: var(--section-gap); }
 .section-title { font-weight: 530; font-size: clamp(38px, 5vw, 74px); line-height: 1.05; letter-spacing: -.065em; }
 .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 28px); margin-top: clamp(22px, 3vw, 45px); }
 .project-card { position: relative; display: block; isolation: isolate; overflow: hidden; background: #273432; aspect-ratio: 1.62; border-radius: 19px; color: #fff; }
@@ -104,8 +105,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin-top: clamp(20px, 2.4vw, 38px);
-  padding: clamp(60px, 7.8vw, 130px) var(--gutter);
+  padding: var(--section-gap) var(--gutter);
   display: grid;
   justify-items: center;
   text-align: center;
@@ -139,7 +139,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
 .icon-social { --icon-x: 80%; }
 .icon-personal { --icon-x: 100%; }
 .service-list li span { max-width: 15ch; font-weight: 550; font-size: clamp(18px, 1.65vw, 26px); line-height: 1.15; letter-spacing: -.035em; }
-.home-footer { padding-top: clamp(80px, 9.5vw, 155px); overflow: hidden; }
+.home-footer { padding-top: var(--section-gap); overflow: hidden; }
 .home-footer .page-wrap { position: relative; z-index: 1; }
 .contact-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; border-top: 1px solid var(--line); padding-top: clamp(28px, 3.5vw, 58px); }
 .contact-grid a { display: grid; gap: .15em; width: fit-content; }
@@ -189,7 +189,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
   .project-card { aspect-ratio: 1.48; border-radius: 14px; }
   .project-caption strong { font-size: 32px; }
   .card-arrow { width: 37px; }
-  .partners { padding: 50px 12px 55px; }
+  .partners { padding-inline: 12px; }
   .partners h2 { font-size: clamp(26px, 5.7vw, 38px); }
   .partners::before { width: 42%; opacity: .82; }
   .partner-marks { width: min(100%, 470px); gap: 24px clamp(14px, 4vw, 27px); }
