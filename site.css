@@ -206,6 +206,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-
   .service-list li { min-height: 115px; }
   .partners h2 br { display: none; }
 }
+@media (max-width: 319px) {
+  .metric { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; }
+  .metric p { grid-column: 1; }
+  .metric-icon { grid-column: 2; grid-row: 1 / span 2; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
